@@ -70,3 +70,24 @@ Unity 6 (URP), למחשב, אונליין ל-4 חברים. עודכן: 25.12.202
 ## בדיקות
 
 נהיגה, בלי Unity: `cd Checks/Driving && node traces.mjs > traces.json && dotnet run -c Release`
+
+## הרצה ראשונה ב-Unity (להמשך העבודה על המחשב)
+
+המצב: הכול מתקמפל מול 6000.7.0f1, אבל שום דבר עוד לא רץ ב-Unity.
+
+1. לעבוד ישר בתיקייה הזאת, בלי worktree, על הענף `claude/magical-mayer-bddxp5`. קודם `git pull`.
+2. לסגור את Unity Editor ואז לקמפל ולבנות את הסצנה בלי חלון:
+   `"C:\Program Files\Unity\Hub\Editor\6000.7.1f1\Editor\Unity.exe" -batchmode -projectPath <BadAmbulance> -executeMethod BadAmbulance.EditorTools.ProjectSetup.Build -logFile build.log -quit`
+3. לקרוא את `build.log`, לתקן שגיאות, ולהריץ שוב עד שנקי.
+4. לפתוח את הפרויקט ב-Editor, ואת `Assets/BadAmbulance/Generated/Scenes/Main.unity`, וללחוץ Play. ב-PLAY ON THIS PC אפשר לשחק בלי אינטרנט.
+5. לשמור ב-git את קובצי ה-`.meta` ואת `Assets/BadAmbulance/Generated`.
+
+מה לבדוק קודם, כי את זה אי אפשר היה לבדוק בלי Unity:
+
+- הצבעים, האורות והשלטים (`Game/Shaders/Sign.shader` עוד לא קומפל).
+- עובי המסגרת של האותיות, המעברים בין מסכים, Enter בשדה הקוד וכפתור ההעתקה.
+- נהיגה: גלגלים על הכביש, מדרכה, התנגשות בקיר, ירידה מהאמבולנס.
+- אלונקה: דחיפה, הכנסה, הוצאה, ונפילה מהאמבולנס בנסיעה.
+- שני שחקנים עם Multiplayer Play Mode: מי נוהג, מי יושב, ומה קורה כשמישהו מתנתק.
+- Netcode 2.14.0 עם Unity 6.7. אם יש בעיה, הגרסה שנבנתה ל-6.7 היא 3.3.1.
+- פריימים לשנייה ב-Profiler. היעד הוא 60.
