@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:VisualElement class="tag" picking-mode="Ignore">
+        <ui:VisualElement class="tag__box" picking-mode="Ignore">
+            <ui:VisualElement name="name" class="t t--cut tag__name"><ui:Label /></ui:VisualElement>
+            <ui:VisualElement name="pointer" class="icon icon-pointer tag__pointer" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

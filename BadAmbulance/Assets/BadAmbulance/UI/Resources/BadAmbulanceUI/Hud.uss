@@ -1,0 +1,578 @@
+/* Everything on the screen while playing. */
+
+/* ---------- patient, top left ---------- */
+
+.patient {
+    position: absolute;
+    left: 24px;
+    top: 22px;
+    width: 448px;
+    padding: 11px 12px 13px 13px;
+    transition-property: opacity, translate;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+}
+
+.patient.is-out {
+    translate: -30px 0;
+}
+
+.patient__top {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 40px;
+}
+
+.patient__title {
+    font-size: 36px;
+}
+
+.patient__title > .t__line {
+    -unity-text-outline-width: 9px;
+}
+
+/* Long injuries get smaller letters, very long ones two lines: they must be readable to the end. */
+.patient__title--long {
+    font-size: 28px;
+}
+
+.patient__title--very-long {
+    font-size: 23px;
+}
+
+.patient__title--very-long > Label {
+    white-space: normal;
+}
+
+.patient__place {
+    flex-shrink: 0;
+    max-width: 170px;
+    margin-left: 8px;
+    margin-top: 7px;
+    font-size: 21px;
+    color: #fbc93b;
+}
+
+.patient__health {
+    flex-direction: row;
+    align-items: center;
+    height: 46px;
+    margin-top: 5px;
+}
+
+.patient__heart {
+    flex-shrink: 0;
+    width: 54px;
+    height: 54px;
+    margin: 0 4px 0 -4px;
+    color: #ff4b55;
+}
+
+.patient--poisoned .patient__heart {
+    color: #9fd52b;
+}
+
+.bar {
+    flex-grow: 1;
+    height: 35px;
+    border-width: 4px;
+    border-color: #241a24;
+    border-radius: 17px;
+    background-color: #493340;
+    justify-content: center;
+}
+
+.bar__fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    border-radius: 13px;
+    background-color: #ff5a3c;
+}
+
+.patient--poisoned .bar__fill {
+    background-color: #9fd52b;
+}
+
+.bar__text {
+    font-size: 21px;
+}
+
+.patient__steps {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 2px;
+}
+
+.chip {
+    flex-grow: 1;
+    min-width: 128px;
+    height: 48px;
+    margin: 6px 3px 0 3px;
+    padding: 0 7px;
+    align-items: center;
+    justify-content: center;
+    border-width: 4px;
+    border-color: #241a24;
+    border-radius: 13px;
+    background-color: #6b586b;
+    font-size: 18px;
+    color: #cbb9cb;
+    transition-property: background-color;
+    transition-duration: 200ms;
+}
+
+.chip--done {
+    background-color: #4fd97a;
+    color: #fff6e6;
+}
+
+.chip--next {
+    background-color: #ffcb3c;
+    color: #fff6e6;
+}
+
+/* ---------- score, top centre ---------- */
+
+.score-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 14px;
+    align-items: center;
+}
+
+.score {
+    flex-direction: row;
+    height: 84px;
+    padding: 7px 24px 0 13px;
+}
+
+.score__side {
+    align-items: center;
+}
+
+.score__side--lost {
+    margin-left: 34px;
+}
+
+.score__saved {
+    height: 36px;
+    font-size: 26px;
+}
+
+.score__saved > .t__line {
+    -unity-text-outline-width: 7px;
+}
+
+.score__lost {
+    height: 36px;
+    font-size: 21px;
+    color: #ff8d80;
+}
+
+.dots {
+    flex-direction: row;
+    align-items: center;
+    height: 22px;
+}
+
+.dot {
+    width: 14px;
+    height: 14px;
+    margin: 0 4px;
+    border-radius: 7px;
+    background-color: #6b586b;
+}
+
+.dots--big > .dot {
+    width: 17px;
+    height: 17px;
+    margin: 0 5px;
+    border-radius: 9px;
+}
+
+.dot--saved {
+    background-color: #4fd97a;
+}
+
+.dot--lost {
+    background-color: #ff4b55;
+}
+
+/* ---------- open calls, top right ---------- */
+
+.calls {
+    position: absolute;
+    right: 24px;
+    top: 22px;
+    width: 396px;
+}
+
+.call {
+    flex-direction: row;
+    align-items: center;
+    height: 68px;
+    margin-bottom: 7px;
+    padding: 0 12px 0 13px;
+    background-color: rgba(48, 38, 51, 0.9);
+    border-width: 5px;
+    border-color: #241a24;
+    border-radius: 17px;
+    transition-property: opacity, translate;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+}
+
+.call.is-out {
+    translate: 30px 0;
+}
+
+.call__dot {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    margin-right: 6px;
+    border-width: 3px;
+    border-color: #241a24;
+    border-radius: 11px;
+}
+
+.call__texts {
+    flex-grow: 1;
+    flex-shrink: 1;
+    width: 0;
+}
+
+.call__title {
+    font-size: 23px;
+}
+
+.call__place,
+.call__distance {
+    font-size: 17px;
+    color: #cbb9cb;
+    margin-top: -1px;
+    padding: 0 5px;
+}
+
+.call__place {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.call__numbers {
+    flex-shrink: 0;
+    align-items: flex-end;
+    margin-left: 6px;
+}
+
+.call__time {
+    font-size: 25px;
+    color: #fbc93b;
+}
+
+.call--hurry .call__time {
+    color: #ff7c70;
+}
+
+.calls__more {
+    align-self: flex-end;
+    font-size: 21px;
+    color: #cbb9cb;
+}
+
+/* ---------- prompt, bottom centre ---------- */
+
+.prompt-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 22px;
+    align-items: center;
+}
+
+.prompt {
+    flex-direction: row;
+    align-items: center;
+    min-width: 520px;
+    max-width: 900px;
+    min-height: 84px;
+    padding: 0 18px;
+    background-color: #f9ca3b;
+    border-width: 5px;
+    border-color: #241a24;
+    border-radius: 21px;
+    transition-property: opacity, translate;
+    transition-duration: 120ms;
+    transition-timing-function: ease-out;
+}
+
+.prompt.is-out {
+    translate: 0 18px;
+}
+
+.prompt--danger {
+    background-color: #a0d52c;
+}
+
+.prompt__texts {
+    flex-grow: 1;
+    flex-shrink: 1;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 12px 9px 12px;
+}
+
+.prompt__text {
+    color: #241a24;
+    font-size: 29px;
+    -unity-text-align: middle-center;
+}
+
+.prompt__hints {
+    flex-direction: row;
+    justify-content: center;
+    margin-top: 5px;
+}
+
+.hint {
+    flex-direction: row;
+    align-items: center;
+    margin: 0 12px;
+}
+
+.hint__action {
+    margin-left: 8px;
+    color: #3d2d2f;
+}
+
+/* The lime bar writes its keys as plain words, "CLICK: INJECT". */
+.prompt--danger .cap {
+    height: 26px;
+    min-width: 0;
+    padding: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.prompt--danger .cap__text {
+    color: #33401a;
+    font-size: 19px;
+    -unity-font-definition: url("Fonts/Montserrat-ExtraBold.ttf");
+}
+
+.prompt--danger .hint__action {
+    margin-left: 6px;
+    color: #33401a;
+}
+
+/* ---------- speed, bottom left ---------- */
+
+.speed {
+    position: absolute;
+    left: 24px;
+    bottom: 22px;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: flex-end;
+    width: 200px;
+    height: 84px;
+    padding: 0 15px 6px 8px;
+    transition-property: opacity, translate;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+}
+
+.speed.is-out {
+    translate: 0 24px;
+}
+
+.speed__value {
+    font-size: 56px;
+}
+
+.speed__value > .t__line {
+    -unity-text-outline-width: 13px;
+}
+
+.speed__unit {
+    margin-left: 4px;
+    margin-bottom: 9px;
+    font-size: 21px;
+    color: #fbc93b;
+}
+
+/* ---------- map, bottom right ---------- */
+
+.map {
+    position: absolute;
+    right: 24px;
+    bottom: 14px;
+    width: 250px;
+    align-items: center;
+    transition-property: opacity;
+    transition-duration: 180ms;
+}
+
+.map__disc {
+    width: 250px;
+    height: 250px;
+}
+
+.map__window {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    width: 234px;
+    height: 234px;
+    border-radius: 117px;
+    overflow: hidden;
+    background-color: #ecc36a;
+}
+
+.map__ground {
+    position: absolute;
+    left: 0;
+    top: 0;
+    background-color: #ecc36a;
+}
+
+.map__ring {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 250px;
+    height: 250px;
+    border-width: 14px;
+    border-color: #241a24;
+    border-radius: 125px;
+}
+
+.map__marks {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 250px;
+    height: 250px;
+}
+
+/* A point without a size; what it shows is centred on it. */
+.map__pin {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+}
+
+.map__pin--me {
+    left: 125px;
+    top: 125px;
+}
+
+.map__dot {
+    position: absolute;
+    left: -11px;
+    top: -11px;
+    width: 22px;
+    height: 22px;
+    border-width: 4px;
+    border-color: #241a24;
+    border-radius: 11px;
+}
+
+.map__heart {
+    position: absolute;
+    left: -18px;
+    top: -18px;
+    width: 36px;
+    height: 36px;
+    color: #ff4b55;
+}
+
+.map__arrow {
+    position: absolute;
+    left: -25px;
+    top: -25px;
+    width: 50px;
+    height: 50px;
+    color: #fffdf8;
+}
+
+.map__caption {
+    margin-top: 3px;
+    font-size: 21px;
+}
+
+/* ---------- crosshair ---------- */
+
+.crosshair {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 36px;
+    height: 36px;
+    margin-left: -18px;
+    margin-top: -18px;
+    align-items: center;
+    justify-content: center;
+    border-width: 0;
+    border-radius: 18px;
+    border-color: #fbc93b;
+}
+
+.crosshair__dot {
+    width: 12px;
+    height: 12px;
+    border-width: 2px;
+    border-color: #241a24;
+    border-radius: 6px;
+    background-color: #fff6e6;
+}
+
+.crosshair--use {
+    border-width: 5px;
+}
+
+.crosshair--use > .crosshair__dot {
+    background-color: #fbc93b;
+}
+
+/* ---------- names over the other players ---------- */
+
+.tags {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.tag {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+}
+
+.tag__box {
+    position: absolute;
+    left: -130px;
+    bottom: 0;
+    width: 260px;
+    align-items: center;
+}
+
+.tag__name {
+    max-width: 260px;
+    font-size: 23px;
+}
+
+.tag__pointer {
+    width: 18px;
+    height: 12px;
+    margin-top: 1px;
+}

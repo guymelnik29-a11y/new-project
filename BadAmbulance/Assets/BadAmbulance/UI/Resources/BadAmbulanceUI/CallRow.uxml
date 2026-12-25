@@ -1,0 +1,13 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:VisualElement class="call is-out" picking-mode="Ignore">
+        <ui:VisualElement name="dot" class="call__dot" picking-mode="Ignore" />
+        <ui:VisualElement class="call__texts" picking-mode="Ignore">
+            <ui:VisualElement name="title" class="t t--cut call__title"><ui:Label /></ui:VisualElement>
+            <ui:Label name="place" class="small call__place" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement class="call__numbers" picking-mode="Ignore">
+            <ui:VisualElement name="time" class="t call__time"><ui:Label /></ui:VisualElement>
+            <ui:Label name="distance" class="small call__distance" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

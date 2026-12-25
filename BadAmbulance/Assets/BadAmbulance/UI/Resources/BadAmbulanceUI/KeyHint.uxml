@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:VisualElement class="hint" picking-mode="Ignore">
+        <ui:VisualElement class="cap" picking-mode="Ignore">
+            <ui:Label name="key" class="cap__text" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:Label name="action" class="small hint__action" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

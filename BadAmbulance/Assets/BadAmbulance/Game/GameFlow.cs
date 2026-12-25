@@ -84,7 +84,7 @@ namespace BadAmbulance
             else if (screen == Screen.Game) ShowGame();
         }
 
-        /// <summary>The lobby, which is also the pause screen: same room code, same list, same way out.</summary>
+        /// <summary>The lobby, or the pause screen: same room code, same list, same way out.</summary>
         void ShowRoom(Team team)
         {
             lobby.Clear();
@@ -94,7 +94,8 @@ namespace BadAmbulance
                 Team.Member m = team.Members[i];
                 lobby.Add(new LobbyPlayer { name = Player.Names[m.character], character = m.character, host = m.client == 0, me = m.client == me });
             }
-            ui.ShowLobby(session.Code, lobby, session.IsHost && !team.Started);
+            if (paused) ui.ShowPause(session.Code, lobby);
+            else ui.ShowLobby(session.Code, lobby, session.IsHost && !team.Started);
         }
 
         void ShowGame()

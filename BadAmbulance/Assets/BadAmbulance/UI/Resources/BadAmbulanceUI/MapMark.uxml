@@ -1,0 +1,5 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:VisualElement class="map__pin" picking-mode="Ignore">
+        <ui:VisualElement name="dot" class="map__dot" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

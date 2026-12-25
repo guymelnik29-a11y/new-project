@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:VisualElement class="person" picking-mode="Ignore">
+        <ui:VisualElement name="crown" class="icon icon-crown person__crown" />
+        <ui:VisualElement name="name" class="t t--cut person__name"><ui:Label /></ui:VisualElement>
+        <ui:VisualElement name="you" class="person__you" picking-mode="Ignore">
+            <ui:Label text="YOU" class="small" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,5 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:VisualElement class="chip" picking-mode="Ignore">
+        <ui:VisualElement name="name" class="t"><ui:Label /></ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -11,6 +11,3 @@
 /*.slnx
 .vs/
 .DS_Store
-
-# Cut from the reference images. Kept out while the repository is public.
-/Assets/BadAmbulance/UI/Resources/BadAmbulanceUI/Art/
