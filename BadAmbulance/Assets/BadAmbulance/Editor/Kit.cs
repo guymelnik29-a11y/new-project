@@ -39,7 +39,7 @@ namespace BadAmbulance.EditorTools
             if (glow > 0)
             {
                 m.EnableKeyword("_EMISSION");
-                m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.BakedEmissive;
+                m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.BakedEmission;
                 m.SetColor("_EmissionColor", c * glow);
             }
             EditorUtility.SetDirty(m);

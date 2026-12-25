@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -35,8 +36,11 @@ namespace BadAmbulance
             body.centerOfMass = new Vector3(0, 0.25f, 0); // low, so it does not tip over at every kerb
         }
 
+        static readonly List<Stretcher> all = new();
+
         public override void OnNetworkSpawn()
         {
+            all.Add(this);
             pusher.OnValueChanged += OnChanged;
             carrier.OnValueChanged += OnChanged;
             Refresh();
@@ -44,6 +48,7 @@ namespace BadAmbulance
 
         public override void OnNetworkDespawn()
         {
+            all.Remove(this);
             pusher.OnValueChanged -= OnChanged;
             carrier.OnValueChanged -= OnChanged;
             if (pushedBy != null) pushedBy.Pushing = null;
@@ -137,7 +142,7 @@ namespace BadAmbulance
 
         static bool FreePlaceIn(Ambulance a)
         {
-            foreach (Stretcher s in FindObjectsByType<Stretcher>(FindObjectsSortMode.None)) if (s.loadedIn == a) return false;
+            foreach (Stretcher s in all) if (s.loadedIn == a) return false;
             return true;
         }
 

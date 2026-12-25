@@ -55,6 +55,7 @@ namespace BadAmbulance.EditorTools
         {
             PlayerSettings.colorSpace = ColorSpace.Linear;
             PlayerSettings.productName = "Bad Ambulance";
+            EditorSettings.enterPlayModeOptionsEnabled = false; // start every Play from zero, so nothing is left over from the last one
             PlayerSettings.runInBackground = true; // or the game stops for the others when the host switches windows
             var player = new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/ProjectSettings.asset").First());
             SerializedProperty input = player.FindProperty("activeInputHandler");
