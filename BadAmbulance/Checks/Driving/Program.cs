@@ -14,24 +14,6 @@ class FuncGround : IGround
     public GroundHit Under(int wheel, Vec3d p) => at(p.x, p.z);
 }
 
-/// <summary>What Unity gives us: one ray per wheel per physics frame, treated as a flat plane until the next frame.</summary>
-class PlanePerFrame : IGround
-{
-    readonly IGround real;
-    readonly GroundHit[] hit = new GroundHit[4];
-    readonly Vec3d[] at = new Vec3d[4];
-    readonly bool[] fresh = new bool[4];
-    public PlanePerFrame(IGround real) { this.real = real; }
-    public void NewFrame() { Array.Clear(fresh, 0, 4); }
-    public GroundHit Under(int i, Vec3d p)
-    {
-        if (!fresh[i]) { hit[i] = real.Under(i, p); at[i] = p; fresh[i] = true; }
-        GroundHit g = hit[i];
-        g.height -= (g.normal.x * (p.x - at[i].x) + g.normal.z * (p.z - at[i].z)) / g.normal.y;
-        return g;
-    }
-}
-
 static class Program
 {
     static int failed;
@@ -86,7 +68,7 @@ static class Program
     };
 
     /// <summary>The way Unity will run it: a few short steps per physics frame, then Unity moves the body with the final speeds.</summary>
-    static void UnityFrame(VehicleSim sim, PlanePerFrame ground, int steps)
+    static void UnityFrame(VehicleSim sim, HeldGround ground, int steps)
     {
         RigidState b = sim.body;
         Vec3d p = b.position;
@@ -132,7 +114,7 @@ static class Program
             Check($"same as the original, {name}", worst + gears, 0, 1e-6, "m");
 
             // The same drive the way Unity runs it, at 60 physics frames a second.
-            var planes = new PlanePerFrame(Ground(c.GetProperty("ground").GetString()));
+            var planes = new HeldGround(Ground(c.GetProperty("ground").GetString()));
             sim = Start(c, planes);
             foreach (JsonElement p in c.GetProperty("parts").EnumerateArray())
             {
